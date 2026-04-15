@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{main-layout}">
+<head>
+  <title>All Tasks</title>
+</head>
+<body>
+<div layout:fragment="content">
+  <div class="table-container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="mb-0">All Tasks</h2>
+      <a th:href="@{/tasks/new}" class="btn btn-add text-white">
+        <i class="bi bi-plus-circle me-1"></i>Add New Task
+      </a>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead class="table-light">
+        <tr>
+          <th>ID</th>
+          <th>NAME</th>
+          <th>DEADLINE DATE</th>
+          <th>IS COMPLETED</th>
+          <th>DETAILS</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="task : ${tasks}">
+          <td th:text="${task.id}">1</td>
+          <td th:text="${task.name}">Task Name</td>
+          <td th:text="${#temporals.format(task.deadlineDate, 'dd.MM.yyyy')}">23.10.2020</td>
+          <td>
+            <span th:if="${task.completed}" class="completed-yes">YES</span>
+            <span th:unless="${task.completed}" class="completed-no">NO</span>
+          </td>
+          <td>
+            <a th:href="@{/tasks/{id}(id=${task.id})}"
+               class="btn btn-sm btn-details">
+              DETAILS
+            </a>
+          </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(tasks)}">
+          <td colspan="5" class="text-center text-muted">No tasks found</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>
